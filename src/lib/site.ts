@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 /** The production custom domain, as a literal: a relative or deployment URL makes Slack and Facebook drop the image. */
 export const SITE_URL = "https://f1.badcodes.dev";
 export const SITE_NAME = "Interactive";
+/** The app's full name, as the README heads it: the JSON-LD `name`. Cards and titles keep `SITE_NAME`. */
+export const SITE_APP_NAME = "Interactive F1";
 export const SITE_DESCRIPTION =
   "An interactive exploded view of a generic 2026 Formula 1 car, and a wind tunnel where you swap parts and watch the flow and the lap time change.";
 
