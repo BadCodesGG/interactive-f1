@@ -57,9 +57,9 @@ The page is a Server Component: the headline, text and part list render into the
 - **The sibling `import("three")` in `stage-client.tsx` is load-bearing.** It gives three its own chunk, fetched in parallel. Without it the bundler merges the engine into three's chunk and the stage budget (120 KB gzipped, three excluded) cannot be measured.
 - **Sidecar keys are node names after three's sanitiser.** three turns whitespace into `_` and drops `[ ] . : /`; the engine further requires `[A-Za-z0-9_-]`. A multi-primitive mesh's children take `<mesh>_1`-style names from the same pool as nodes, so a node named `gear_1` can collide with them. `npm run check:sidecar` loads each GLB through three's real GLTFLoader to catch this.
 - **Never run `gltf-transform optimize` with defaults.** Its flatten, join, instance and palette steps merge named parts into one node. Use `--flatten false --join false --instance false --palette false --simplify false --compress meshopt`, then `npm run check:sidecar`.
-- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.186 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
+- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.187 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
 - **WebGL 2 only.** The probe in `gate.tsx` accepts only a `webgl2` context. Widening it makes WebGL-1-only browsers download three and fail.
-- **One console warning is allowed, exactly:** R3F 9.8 constructs a `THREE.Clock`, which three 0.186 deprecates. `test:stage` fails on any other `THREE.` warning and on any console error.
+- **One console warning is allowed, exactly:** R3F 9.8 constructs a `THREE.Clock`, which three 0.187 deprecates. `test:stage` fails on any other `THREE.` warning and on any console error.
 - **Camera focus uses `fitToSphere`, not `fitToBox`.** camera-controls' `fitToBox` snaps to the nearest axis-aligned angle, which shows flat parts edge-on.
 - **An authored `view` is for the exploded pose.** Write its `position` and `target` against where the part sits at k = 1.
 - **Models are cached as immutable** (`next.config.ts`), so a changed GLB must be a new filename. The build scripts hash the bytes, write `<name>.<hash>.glb` and update the sidecar; do the same by hand.
@@ -68,7 +68,7 @@ The page is a Server Component: the headline, text and part list render into the
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 git clone https://github.com/BadCodesGG/interactive-f1.git
