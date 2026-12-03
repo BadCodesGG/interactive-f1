@@ -51,7 +51,7 @@ const STAGE_MARKERS = [
 // Present only in N8AO's own code (its option names and shader uniforms), never in the stage, so a
 // script containing it is the AO chunk however the bundler names or splits it.
 const AO_MARKER = "screenSpaceRadius";
-// R3F 9.8 constructs a THREE.Clock, which three 0.186 deprecates. The only allowed THREE. warning.
+// R3F 9.8 constructs a THREE.Clock, which three 0.187 deprecates. The only allowed THREE. warning.
 const ALLOWED_WARNING = /THREE\.Clock: This module has been deprecated/;
 
 const SHOTS = path.resolve(ROOT, process.env.STAGE_SHOTS_DIR ?? ".stage-shots");

@@ -57,9 +57,10 @@ The page is a Server Component: the headline, text and part list render into the
 - **The sibling `import("three")` in `stage-client.tsx` is load-bearing.** It gives three its own chunk, fetched in parallel. Without it the bundler merges the engine into three's chunk and the stage budget (120 KB gzipped, three excluded) cannot be measured.
 - **Sidecar keys are node names after three's sanitiser.** three turns whitespace into `_` and drops `[ ] . : /`; the engine further requires `[A-Za-z0-9_-]`. A multi-primitive mesh's children take `<mesh>_1`-style names from the same pool as nodes, so a node named `gear_1` can collide with them. `npm run check:sidecar` loads each GLB through three's real GLTFLoader to catch this.
 - **Never run `gltf-transform optimize` with defaults.** Its flatten, join, instance and palette steps merge named parts into one node. Use `--flatten false --join false --instance false --palette false --simplify false --compress meshopt`, then `npm run check:sidecar`.
-- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.186 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
+- **`<Canvas flat>`, never `<Canvas shadows>`.** Without `flat`, R3F's ACES tone mapping recolours every material; `shadows` selects `PCFSoftShadowMap`, which three 0.187 replaces with a warning. Shadows are switched on in `onCreated` with `PCFShadowMap`.
 - **WebGL 2 only.** The probe in `gate.tsx` accepts only a `webgl2` context. Widening it makes WebGL-1-only browsers download three and fail.
-- **One console warning is allowed, exactly:** R3F 9.8 constructs a `THREE.Clock`, which three 0.186 deprecates. `test:stage` fails on any other `THREE.` warning and on any console error.
+- **One console warning is allowed, exactly:** R3F 9.8 constructs a `THREE.Clock`, which three 0.187 deprecates. `test:stage` fails on any other `THREE.` warning and on any console error.
+- **Vitest loads R3F's ESM build through an alias** (`vitest.config.ts`). R3F has no `exports` map, so without it the tests get its CommonJS build, which calls `require("three")`: three 0.187 warns on that, and the tests would hold two copies of three. The alias drops out by itself once R3F ships an `exports` map.
 - **Camera focus uses `fitToSphere`, not `fitToBox`.** camera-controls' `fitToBox` snaps to the nearest axis-aligned angle, which shows flat parts edge-on.
 - **An authored `view` is for the exploded pose.** Write its `position` and `target` against where the part sits at k = 1.
 - **Models are cached as immutable** (`next.config.ts`), so a changed GLB must be a new filename. The build scripts hash the bytes, write `<name>.<hash>.glb` and update the sidecar; do the same by hand.
@@ -68,7 +69,7 @@ The page is a Server Component: the headline, text and part list render into the
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 git clone https://github.com/BadCodesGG/interactive-f1.git
@@ -93,6 +94,8 @@ npm run test:stage
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the build on every push to `main`, not on pull requests; `check:sidecar` and `test:stage` stay local.
 
 `package.json` `overrides` clear GHSA-g3hv-75wg-m249 (minimatch >=7.0.0 <11.0.1) in dev tools: `minimatch` ^11.0.8 under `@typescript-eslint/typescript-estree` (lint) and `glob` ^14.0.6 under `@donmccurdy/caporal` (the `gltf-transform` CLI's argument parser, which pulls minimatch 11). Both parents declare an older major and only use the named `minimatch()` / promise `glob()` exports, which the new majors keep. Drop each once its parent declares a fixed range (`npm view <pkg> dependencies`), then rerun `npm audit`.
+
+Dependabot (`.github/dependabot.yml`) ignores two updates on purpose: `typescript` 6.1 and later, because typescript-eslint supports TypeScript below 6.1.0 only, and `n8ao` 2.1 and later, whose larger AO chunk breaks the AO payload budget in `scripts/check-stage.mjs`. Each entry says when to drop it.
 
 ## Rebuilding the assets
 
