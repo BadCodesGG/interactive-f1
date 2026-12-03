@@ -1,4 +1,4 @@
-import { SITE_APP_NAME, SITE_DESCRIPTION, SITE_URL } from "./site";
+import { SITE_APP_NAME, SITE_AUTHOR, SITE_DESCRIPTION, SITE_URL } from "./site";
 
 /** The site's schema.org description, rendered once by the root layout. */
 export const SITE_JSON_LD = {
@@ -7,7 +7,7 @@ export const SITE_JSON_LD = {
   name: SITE_APP_NAME,
   url: SITE_URL,
   description: SITE_DESCRIPTION,
-  author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
+  author: { "@type": "Organization", ...SITE_AUTHOR },
   applicationCategory: "EducationalApplication",
   operatingSystem: "Any (web browser)",
 } as const;

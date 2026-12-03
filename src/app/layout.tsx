@@ -3,7 +3,7 @@ import { Archivo, JetBrains_Mono, Michroma } from "next/font/google";
 import { credits } from "@/data/credits";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, SITE_JSON_LD } from "@/lib/json-ld";
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_AUTHOR, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { liveryScript } from "@/models/f1/livery-choice";
 import "./globals.css";
 
@@ -52,7 +52,7 @@ export default function RootLayout({
             <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 md:flex-row md:items-center md:justify-between">
               <p>
                 Built by{" "}
-                <a href="https://badcodes.dev" className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
+                <a href={SITE_AUTHOR.url} className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
                   badcodes.dev
                 </a>
               </p>
