@@ -5,8 +5,6 @@ export const SITE_URL = "https://f1.badcodes.dev";
 export const SITE_NAME = "Interactive";
 /** The app's full name, as the README heads it: the JSON-LD `name`. Cards and titles keep `SITE_NAME`. */
 export const SITE_APP_NAME = "Interactive F1";
-/** Who built the site, as the footer's "Built by" link names it. */
-export const SITE_AUTHOR = { name: "BadCodes", url: "https://badcodes.dev" } as const;
 export const SITE_DESCRIPTION =
   "An interactive exploded view of a generic 2026 Formula 1 car, and a wind tunnel where you swap parts and watch the flow and the lap time change.";
 

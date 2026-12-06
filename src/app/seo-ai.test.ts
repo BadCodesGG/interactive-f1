@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { credits } from "@/data/credits";
 import { facts2026 } from "@/data/facts-2026";
 import { AI_CRAWLERS } from "@/lib/seo-kit";
@@ -71,12 +71,13 @@ describe("llms.txt and llms-full.txt", () => {
 });
 
 describe("indexnow key route", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   const call = (key: string) => getKey(new Request(`${SITE_URL}/${key}.txt`), { params: Promise.resolve({ key }) });
 
   it("edge 5: 404s when INDEXNOW_KEY is unset", async () => {
     vi.stubEnv("INDEXNOW_KEY", "");
     expect((await call("abcdefgh12345678")).status).toBe(404);
-    vi.unstubAllEnvs();
   });
 
   it("edge 5: 404s on a wrong key, serves the right one", async () => {
@@ -85,7 +86,6 @@ describe("indexnow key route", () => {
     const ok = await call("abcdefgh12345678");
     expect(ok.status).toBe(200);
     expect(await ok.text()).toBe("abcdefgh12345678");
-    vi.unstubAllEnvs();
   });
 
   it("edge 5: the rewrite targets the key route, and /llms-full.txt is a route of its own", async () => {
