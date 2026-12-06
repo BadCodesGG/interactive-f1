@@ -43,9 +43,9 @@ describe("sitemap", () => {
 });
 
 describe("robots", () => {
-  it("allows every crawler everywhere and points at the sitemap", () => {
+  it("allows every crawler everywhere but the key rewrite target, and points at the sitemap", () => {
     const r = robots();
-    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+    expect(r.rules).toContainEqual({ userAgent: "*", allow: "/", disallow: ["/indexnow/"] });
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
   });
 });
