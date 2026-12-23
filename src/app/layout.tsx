@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, JetBrains_Mono, Michroma } from "next/font/google";
 import { credits } from "@/data/credits";
+import { KidsFrame } from "@/components/kids-frame";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, SITE_JSON_LD } from "@/lib/json-ld";
 import { ROOT_URL } from "@/lib/seo-kit";
@@ -38,6 +39,7 @@ export default function RootLayout({
       <head>
         {/* Sets data-theme before first paint, so neither theme flashes the other. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <KidsFrame />
         {/* Sets data-livery (the address, then the stored choice, then Ghost) before first paint, so the accent never flashes. */}
         <script dangerouslySetInnerHTML={{ __html: liveryScript() }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(SITE_JSON_LD) }} />
