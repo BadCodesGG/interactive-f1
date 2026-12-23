@@ -14,12 +14,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // No sniffing, no full URLs to other sites, and only the portfolio (badcodes.dev) may frame the pages.
+        // No sniffing, no full URLs to other sites, and only the portfolio (badcodes.dev) and its subdomains may frame the pages.
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://badcodes.dev https://www.badcodes.dev" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self' https://badcodes.dev https://*.badcodes.dev" },
         ],
       },
       {
